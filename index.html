@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a35">
+  <meta name="description" content="Blox-Fruit Info : encyclopédie communautaire bilingue, valeurs de fruits et calculateur de trades.">
+  <title>Blox-Fruit Info | Encyclopédie & Trade Values</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home"><span class="brand-icon">🍎</span><span>BLOX-FRUIT <b>INFO</b></span></a>
+  <nav id="nav">
+    <a href="#fruits" data-i18n="navFruits">Fruits</a>
+    <a href="#values" data-i18n="navValues">Valeurs</a>
+    <a href="#calculator" data-i18n="navCalc">Calculateur</a>
+    <a href="#wiki" data-i18n="navWiki">Wiki</a>
+  </nav>
+  <button id="langBtn" class="lang-btn" aria-label="Change language">EN</button>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="pulse"></span><span data-i18n="heroTag">FAN DATABASE • FR / EN</span></div>
+    <h1><span data-i18n="heroTitleA">EXPLORE.</span><br><em data-i18n="heroTitleB">TRADE SMART.</em></h1>
+    <p data-i18n="heroText">Ton guide communautaire Blox Fruits : fruits, informations, valeurs et comparateur d'échanges.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#fruits" data-i18n="exploreBtn">Explorer les fruits ↗</a>
+      <a class="btn ghost" href="#calculator" data-i18n="calcBtn">Calculer un trade</a>
+    </div>
+    <div class="hero-note" data-i18n="disclaimer">Site de fans indépendant, non affilié à Roblox ou aux développeurs de Blox Fruits.</div>
+  </div>
+  <div class="hero-art">
+    <div class="orb orb-one"></div><div class="orb orb-two"></div>
+    <div class="fruit-emoji">🍈</div>
+    <div class="float-card card-a"><span>⚡</span><b>POWER UP</b><small>Discover abilities</small></div>
+    <div class="float-card card-b"><span>⚖️</span><b>TRADE CHECK</b><small>Compare both sides</small></div>
+    <div class="hero-star star-a">✦</div><div class="hero-star star-b">✧</div>
+  </div>
+</section>
+
+<section class="stats">
+  <div><b id="fruitCount">12</b><span data-i18n="statFruits">Fruits de départ</span></div>
+  <div><b>FR / EN</b><span data-i18n="statLang">Deux langues</span></div>
+  <div><b>100%</b><span data-i18n="statFree">Prototype gratuit</span></div>
+</section>
+
+<section class="section" id="fruits">
+  <div class="section-head">
+    <div><div class="eyebrow">01 / DATABASE</div><h2 data-i18n="fruitsTitle">Explorer les fruits</h2><p data-i18n="fruitsSub">Recherche et filtre les fruits de la base de départ.</p></div>
+    <input id="fruitSearch" class="search" type="search" placeholder="Rechercher un fruit…">
+  </div>
+  <div class="filters" id="rarityFilters">
+    <button class="filter active" data-rarity="all" data-i18n="all">Tous</button>
+    <button class="filter" data-rarity="Common">Common</button>
+    <button class="filter" data-rarity="Uncommon">Uncommon</button>
+    <button class="filter" data-rarity="Rare">Rare</button>
+    <button class="filter" data-rarity="Legendary">Legendary</button>
+    <button class="filter" data-rarity="Mythical">Mythical</button>
+  </div>
+  <div class="fruit-grid" id="fruitGrid"></div>
+</section>
+
+<section class="section value-section" id="values">
+  <div class="section-head">
+    <div><div class="eyebrow">02 / MARKET</div><h2 data-i18n="valuesTitle">Valeurs des échanges</h2><p data-i18n="valuesSub">Les valeurs doivent être vérifiées et datées avant publication.</p></div>
+    <span class="status-pill"><i></i><span data-i18n="communityEstimate">Estimations communautaires</span></span>
+  </div>
+  <div class="notice">ⓘ <span data-i18n="valueNotice">Aucune valeur chiffrée n'est inventée dans cette version. Ajoute une valeur vérifiée dans data.js, avec sa source et sa date.</span></div>
+  <div class="table-wrap">
+    <table><thead><tr><th data-i18n="fruit">Fruit</th><th data-i18n="rarity">Rareté</th><th data-i18n="regularValue">Valeur normale</th><th data-i18n="permValue">Valeur perm.</th><th data-i18n="demand">Demande</th><th data-i18n="updated">Mise à jour</th></tr></thead><tbody id="valueRows"></tbody></table>
+  </div>
+</section>
+
+<section class="section calculator-section" id="calculator">
+  <div class="section-head">
+    <div><div class="eyebrow">03 / TRADE LAB</div><h2 data-i18n="calcTitle">Calculateur de trade</h2><p data-i18n="calcSub">Ajoute les fruits de chaque côté pour comparer les offres.</p></div>
+  </div>
+  <div class="trade-board">
+    <div class="trade-side">
+      <div class="side-title"><span class="side-dot you"></span><h3 data-i18n="youGive">TU DONNES</h3></div>
+      <select id="giveFruit"></select><button class="btn small primary" id="addGive" data-i18n="addFruit">+ Ajouter le fruit</button>
+      <ul id="giveList" class="trade-list"></ul><div class="total"><span data-i18n="total">TOTAL</span><b id="giveTotal">—</b></div>
+    </div>
+    <div class="versus">VS</div>
+    <div class="trade-side">
+      <div class="side-title"><span class="side-dot them"></span><h3 data-i18n="youGet">TU REÇOIS</h3></div>
+      <select id="getFruit"></select><button class="btn small secondary" id="addGet" data-i18n="addFruit">+ Ajouter le fruit</button>
+      <ul id="getList" class="trade-list"></ul><div class="total"><span data-i18n="total">TOTAL</span><b id="getTotal">—</b></div>
+    </div>
+  </div>
+  <div class="trade-result" id="tradeResult"><b data-i18n="tradeResultTitle">Résultat du trade</b><p data-i18n="tradeEmpty">Ajoute des fruits pour commencer. Le résultat sera disponible quand les valeurs auront été renseignées.</p></div>
+  <button class="reset-btn" id="resetTrade" data-i18n="reset">Réinitialiser le trade</button>
+</section>
+
+<section class="section wiki-section" id="wiki">
+  <div class="section-head"><div><div class="eyebrow">04 / KNOWLEDGE</div><h2 data-i18n="wikiTitle">Encyclopédie</h2><p data-i18n="wikiSub">Les catégories à développer pour créer un guide complet.</p></div></div>
+  <div class="wiki-grid" id="wikiGrid"></div>
+  <div class="notice wiki-notice"><span data-i18n="wikiNote">Cette version est une base de départ : elle ne reproduit pas l'intégralité du Wiki. Consulte les sources et rédige des fiches originales, en respectant leurs licences et crédits.</span></div>
+  <a class="source-link" href="https://bloxfruitswiki.org/" target="_blank" rel="noopener">Consulter le Blox Fruits Wiki ↗</a>
+</section>
+</main>
+<footer><a class="brand" href="#home">🍎 BLOX-FRUIT <b>INFO</b></a><p data-i18n="footer">Projet de fans indépendant. Roblox et Blox Fruits appartiennent à leurs propriétaires respectifs.</p><span>© <span id="year"></span> Blox-Fruit Info</span></footer>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>
